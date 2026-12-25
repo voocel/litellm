@@ -215,7 +215,7 @@ resp, err := client.Chat(ctx, litellm.Request{
 | `provider/anthropic` | Anthropic Messages |
 | `provider/gemini` | Gemini `generateContent` |
 | `provider/bedrock` | Amazon Bedrock Converse (SigV4) |
-| `provider/deepseek`, `glm`, `grok`, `mimo`, `minimax`, `ollama`, `openrouter`, `qwen` | each vendor's Chat Completions dialect |
+| `provider/aimlapi`, `deepseek`, `glm`, `grok`, `mimo`, `minimax`, `ollama`, `openrouter`, `qwen` | each vendor's Chat Completions dialect |
 | `provider/compat` | any other OpenAI-compatible endpoint (vLLM, LM Studio, gateways) |
 | `gateway` | a litellm [gateway](#gateway) |
 

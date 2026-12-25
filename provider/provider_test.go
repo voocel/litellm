@@ -15,7 +15,7 @@ import (
 // Every name builds the provider of that name.
 func TestNamesBuild(t *testing.T) {
 	names := Names()
-	if len(names) != 14 || !slices.IsSorted(names) {
+	if len(names) != 15 || !slices.IsSorted(names) {
 		t.Fatalf("names = %v", names)
 	}
 	cfg := Config{APIKey: "k", BaseURL: "https://example.test", Credentials: bedrock.StaticCredentials("id", "secret", "")}
@@ -97,11 +97,11 @@ func TestNewPassesConfig(t *testing.T) {
 	}
 }
 
-// Every provider but compat and gateway, which serve no known vendor, has a
-// list name.
+// Every provider but aimlapi, compat and gateway, whose models the list does
+// not file under a known prefix, has a list name.
 func TestCatalogName(t *testing.T) {
 	for _, name := range Names() {
-		if _, ok := CatalogName(name, "m"); ok == (name == "compat" || name == "gateway") {
+		if _, ok := CatalogName(name, "m"); ok == (name == "aimlapi" || name == "compat" || name == "gateway") {
 			t.Errorf("CatalogName(%q) ok = %v", name, ok)
 		}
 	}

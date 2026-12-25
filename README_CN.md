@@ -215,7 +215,7 @@ resp, err := client.Chat(ctx, litellm.Request{
 | `provider/anthropic` | Anthropic Messages |
 | `provider/gemini` | Gemini `generateContent` |
 | `provider/bedrock` | Amazon Bedrock Converse（SigV4） |
-| `provider/deepseek`、`glm`、`grok`、`mimo`、`minimax`、`ollama`、`openrouter`、`qwen` | 各厂商的 Chat Completions 方言 |
+| `provider/aimlapi`、`deepseek`、`glm`、`grok`、`mimo`、`minimax`、`ollama`、`openrouter`、`qwen` | 各厂商的 Chat Completions 方言 |
 | `provider/compat` | 其他任意 OpenAI 兼容端点（vLLM、LM Studio、网关） |
 | `gateway` | litellm [网关](#网关) |
 
