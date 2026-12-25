@@ -12,6 +12,7 @@ import (
 
 	"github.com/voocel/litellm"
 	"github.com/voocel/litellm/gateway"
+	"github.com/voocel/litellm/provider/aimlapi"
 	"github.com/voocel/litellm/provider/anthropic"
 	"github.com/voocel/litellm/provider/bedrock"
 	"github.com/voocel/litellm/provider/compat"
@@ -53,7 +54,7 @@ type Config struct {
 	// openai.APIResponses.
 	API string
 	// AllowUnknownProviderOptions makes the Chat Completions vendors
-	// (deepseek, glm, grok, mimo, minimax, ollama, openrouter, qwen) copy
+	// (aimlapi, deepseek, glm, grok, mimo, minimax, ollama, openrouter, qwen) copy
 	// options they do not list into the request body, as compat always does.
 	AllowUnknownProviderOptions bool
 	// Region and Credentials configure bedrock.
@@ -73,8 +74,8 @@ func New(name string, cfg Config) (litellm.Provider, error) {
 // CatalogName returns the name LiteLLM's model list, which package catalog
 // loads, files model under when the provider called name serves it: OpenAI,
 // Anthropic and Bedrock models are unprefixed, others take the list's prefix
-// for the vendor, such as "xai/" for grok. It reports false for compat,
-// gateway and unknown names, whose vendor is not known.
+// for the vendor, such as "xai/" for grok. It reports false for aimlapi,
+// compat, gateway and unknown names, whose list prefix is not known.
 func CatalogName(name, model string) (string, bool) {
 	prefix, ok := catalogPrefixes[name]
 	return prefix + model, ok
@@ -93,6 +94,7 @@ func Names() []string {
 }
 
 var builders = map[string]func(Config) (litellm.Provider, error){
+	"aimlapi": chatCompletions(aimlapi.New),
 	"anthropic": func(c Config) (litellm.Provider, error) {
 		return asProvider(anthropic.New(anthropic.Config{
 			Name: c.Name, APIKey: c.APIKey, APIKeyFunc: c.APIKeyFunc, BaseURL: c.BaseURL,

@@ -1,0 +1,16 @@
+data: {"choices":[{"index":0,"delta":{"role":"assistant"},"logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[{"index":0,"delta":{"reasoning_content":"The"},"logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[{"index":0,"delta":{"reasoning_content":" user wants a single word: \"pong\". Simple"},"logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[{"index":0,"delta":{"reasoning_content":"."},"logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[{"index":0,"delta":{"content":"pong"},"logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop","logprobs":null}],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk"}
+
+data: {"choices":[],"created":1798199111,"id":"69b541c7-29cc-48c9-a9f4-955ac253b42b","model":"deepseek-v4.1-flash-1017","object":"chat.completion.chunk","usage":{"prompt_tokens":38,"completion_tokens":17,"total_tokens":55,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":14}},"meta":{"model":"deepseek/deepseek-v4.1-flash","provider":"tencent","usage":{"credits_used":16,"usd_spent":0.000008},"metrics":{"duration_ms":907,"ttft_ms":798,"tps":18.74}}}
+
+data: [DONE]
+

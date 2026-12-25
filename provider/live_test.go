@@ -77,6 +77,7 @@ type target struct {
 }
 
 var targets = []target{
+	{provider: "aimlapi", model: "deepseek/deepseek-v4.1-flash", keyEnv: "AIMLAPI_API_KEY", urlEnv: "AIMLAPI_BASE_URL"},
 	{provider: "anthropic", model: "claude-haiku-4-5", keyEnv: "ANTHROPIC_API_KEY", urlEnv: "ANTHROPIC_BASE_URL"},
 	{provider: "deepseek", model: "deepseek-flash", keyEnv: "DEEPSEEK_API_KEY", urlEnv: "DEEPSEEK_BASE_URL"},
 	{provider: "gemini", model: "gemini-3.7-flash", keyEnv: "GEMINI_API_KEY", urlEnv: "GEMINI_BASE_URL"},

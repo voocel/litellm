@@ -12,6 +12,7 @@ import (
 
 	"github.com/voocel/litellm"
 	"github.com/voocel/litellm/internal/testgolden"
+	"github.com/voocel/litellm/provider/aimlapi"
 	"github.com/voocel/litellm/provider/compat"
 	"github.com/voocel/litellm/provider/deepseek"
 	"github.com/voocel/litellm/provider/glm"
@@ -32,6 +33,14 @@ var wrappers = []struct {
 	caps    litellm.Capabilities
 	request func(*litellm.Request)
 }{
+	{
+		name: "aimlapi", newFn: aimlapi.New,
+		caps: litellm.Capabilities{ThinkingEffort: true, DisableThinking: true},
+		request: func(r *litellm.Request) {
+			r.Model, r.Thinking = "deepseek/deepseek-v4.1-flash", &litellm.Thinking{Effort: "low"}
+			r.Messages = []litellm.Message{litellm.User(litellm.TextBlock{Text: "hi", Cache: &litellm.CacheControl{}})}
+		},
+	},
 	{name: "compat", newFn: compat.New, caps: litellm.Capabilities{ThinkingEffort: true, DisableThinking: true}},
 	{
 		name: "deepseek", newFn: deepseek.New,
@@ -133,6 +142,9 @@ func TestWrapperThinking(t *testing.T) {
 		thinking *litellm.Thinking
 		want     string // fields, or the error text
 	}{
+		{"aimlapi effort", aimlapi.New, high, `{"reasoning_effort": "high"}`},
+		{"aimlapi disabled", aimlapi.New, disabled, `{"reasoning_effort": "none"}`},
+		{"aimlapi budget", aimlapi.New, budget, "budget_tokens is not supported"},
 		{"compat disabled", compat.New, disabled, `{"reasoning_effort": "none"}`},
 		{"deepseek budget", deepseek.New, budget, "budget_tokens is not supported"},
 		{"glm disabled", glm.New, disabled, `{"thinking": {"type": "disabled"}, "reasoning_effort": null}`},
@@ -180,6 +192,9 @@ func TestWrapperDialects(t *testing.T) {
 	t.Run("vendors require a key and reject unknown options", func(t *testing.T) {
 		if _, err := deepseek.New(deepseek.Config{}); err == nil || !strings.Contains(err.Error(), "api key is required") {
 			t.Fatalf("missing key: %v", err)
+		}
+		if _, err := aimlapi.New(aimlapi.Config{}); err == nil || !strings.Contains(err.Error(), "api key is required") {
+			t.Fatalf("aimlapi missing key: %v", err)
 		}
 		if _, err := ollama.New(ollama.Config{}); err != nil {
 			t.Fatalf("ollama needs no key: %v", err)

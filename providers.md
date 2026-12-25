@@ -10,7 +10,7 @@ Each adapter maps the shared `litellm.Request` onto its vendor's wire format, in
 | --- | --- |
 | OpenAI Chat, MiMo, MiniMax, Qwen | `max_completion_tokens` |
 | OpenAI Responses | `max_output_tokens` |
-| compat, DeepSeek, GLM, Grok, Ollama, OpenRouter | `max_tokens` |
+| AI/ML API, compat, DeepSeek, GLM, Grok, Ollama, OpenRouter | `max_tokens` |
 | Anthropic | `max_tokens` (required by the API) |
 | Gemini | `generationConfig.maxOutputTokens` |
 | Bedrock | `inferenceConfig.maxTokens` |
@@ -21,7 +21,7 @@ Each adapter maps the shared `litellm.Request` onto its vendor's wire format, in
 
 | Provider | Enabled | `Disabled` | `Effort` | `BudgetTokens` | `IncludeOutput` |
 | --- | --- | --- | --- | --- | --- |
-| OpenAI Chat, compat, Ollama | — | `reasoning_effort: "none"` | `reasoning_effort` | error | ignored |
+| OpenAI Chat, AI/ML API, compat, Ollama | — | `reasoning_effort: "none"` | `reasoning_effort` | error | ignored |
 | OpenAI Responses | — | `reasoning.effort: "none"` | `reasoning.effort` | error | `reasoning.summary: "auto"` |
 | Anthropic | `thinking.type: "adaptive"` | `thinking.type: "disabled"` | `output_config.effort` | `thinking.type: "enabled"` + `budget_tokens` | `thinking.display: "summarized"` |
 | Bedrock | as Anthropic, inside `additionalModelRequestFields` | same | same | same | same |
@@ -47,7 +47,7 @@ Reasoning is returned as `ReasoningBlock`. Adapters read these fields, in priori
 | OpenAI Chat | `reasoning_content`, `reasoning`, which gateways and servers speaking the protocol return; OpenAI's own API defines neither |
 | Anthropic, Bedrock | thinking and redacted thinking blocks |
 | Gemini | `thought` parts |
-| compat | `reasoning_content`, `reasoning` |
+| AI/ML API, compat | `reasoning_content`, `reasoning` |
 | DeepSeek, GLM, Grok, MiMo, Qwen | `reasoning_content` |
 | MiniMax | `reasoning_details`, `reasoning_content` (requests set `reasoning_split: true`) |
 | Ollama | `reasoning`, `reasoning_content`, `thinking` |
@@ -85,7 +85,7 @@ Callers use `ResponseFormatJSONSchema` with the same `JSONSchema` across provide
 
 | Provider | JSON Schema mapping |
 | --- | --- |
-| OpenAI, Anthropic, Gemini, Bedrock, Grok, Qwen, Ollama, OpenRouter, compat | Native schema field; availability and supported schema features depend on the model and endpoint |
+| OpenAI, Anthropic, Gemini, Bedrock, Grok, Qwen, Ollama, OpenRouter, AI/ML API, compat | Native schema field; availability and supported schema features depend on the model and endpoint |
 | DeepSeek, GLM, MiMo | Schema in a prompt + `response_format: {"type":"json_object"}` |
 | MiniMax | Schema in a prompt; no `response_format` field |
 
@@ -162,7 +162,7 @@ adds it whenever the total says so.
 | DeepSeek, GLM, Qwen | reported | 0: caching carries no write charge; Qwen breakpoints are dropped, leaving implicit caching |
 | other Chat Completions vendors, compat | `cached_tokens` or `prompt_cache_hit_tokens` when sent | `cache_write_tokens` when sent |
 
-DeepSeek, Gemini, GLM, OpenRouter and Qwen are checked against their recorded responses in
+AI/ML API, DeepSeek, Gemini, GLM, OpenRouter and Qwen are checked against their recorded responses in
 `provider/testdata/live`. `LITELLM_LIVE=1 LITELLM_RECORD=1 go test ./provider
 -run TestLive` calls the vendors whose key is set and records them again; the
 Gemini image scenario also needs `LITELLM_GEMINI_IMAGE_MODEL`, the model to ask.

@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {
+      "content": "hi",
+      "role": "user"
+    }
+  ],
+  "model": "deepseek/deepseek-v4.1-flash",
+  "reasoning_effort": "low"
+}

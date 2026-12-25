@@ -1,7 +1,7 @@
 // Package compat connects to any OpenAI-compatible Chat Completions endpoint,
 // such as vLLM, LM Studio or a gateway, and holds the Config shared by the
-// vendor wrappers (deepseek, glm, grok, mimo, minimax, ollama, openrouter,
-// qwen).
+// vendor wrappers (aimlapi, deepseek, glm, grok, mimo, minimax, ollama,
+// openrouter, qwen).
 package compat
 
 import "github.com/voocel/litellm/provider/internal/openaicompat"
